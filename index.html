@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kumpulan Resep • Index & Konverter Timbangan</title>
+<title>Kumpulan Resep • Index, Sauce & Coffee</title>
 <style>
   :root {
     --soft-cream: #F6F2E9;
@@ -23,6 +23,16 @@
     --ink: #5A4A40;
     --ink-soft: #7E746D;
     --card: #FAF7F1;
+
+    --sauce-main: #D6B7B0;
+    --sauce-dark: #BA968E;
+    --sauce-bg: #FAF5F3;
+    --sauce-border: #E5D1CC;
+
+    --coffee-main: #A3A08E;
+    --coffee-dark: #888573;
+    --coffee-bg: #F6F5F0;
+    --coffee-border: #D9D6C9;
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body {
@@ -34,12 +44,7 @@
     position: relative;
     overflow-x: hidden;
   }
-  .sticker-bg {
-    position: fixed;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.65;
-  }
+  .sticker-bg { position: fixed; pointer-events: none; z-index: 0; opacity: 0.65; }
   .sticker-tl { top: 8px; left: 8px; width: 92px; height: 92px; }
   .sticker-tr { top: 14px; right: 14px; width: 84px; height: 84px; opacity: 0.55; }
   .sticker-bl { bottom: 14px; left: 14px; width: 86px; height: 86px; opacity: 0.55; }
@@ -49,7 +54,7 @@
     .sticker-br { width: 68px; height: 68px; opacity: 0.45; }
   }
 
-  .container { max-width: 980px; margin: auto; position: relative; z-index: 1; }
+  .container { max-width: 1100px; margin: auto; position: relative; z-index: 1; }
   .header {
     background: linear-gradient(135deg, var(--muted-brown) 0%, var(--dusty-brown) 65%, var(--muted-terracotta) 100%);
     color: var(--soft-cream);
@@ -67,284 +72,212 @@
   .header-left { display: flex; align-items: center; gap: 12px; }
   .header-badge {
     width: 46px; height: 46px; border-radius: 14px;
-    background: var(--soft-cream);
-    border: 2px solid var(--soft-mustard);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
+    background: var(--soft-cream); border: 2px solid var(--soft-mustard);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .header h1 { margin: 0; font-size: 20px; font-family: Georgia, serif; letter-spacing: 0.2px; }
   .header p { margin: 3px 0 0; font-size: 12px; opacity: 0.95; }
 
   .btn {
-    border: 1.5px solid var(--soft-cream);
-    padding: 9px 14px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    background: var(--soft-cream);
-    color: var(--ink);
+    border: 1.5px solid var(--soft-cream); padding: 9px 14px; border-radius: 10px;
+    font-size: 12px; font-weight: 700; cursor: pointer; background: var(--soft-cream); color: var(--ink);
   }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-chip {
-    background: var(--soft-cream);
-    color: var(--ink);
-    border: 1.5px solid var(--soft-warm-gray);
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+    background: var(--soft-cream); color: var(--ink); border: 1.5px solid var(--soft-warm-gray);
+    border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .btn-chip.active { background: var(--sage-gray); color: #fff; border-color: var(--sage-gray); }
 
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
   .tab {
-    flex: 1;
-    padding: 12px 10px;
-    text-align: center;
-    background: var(--soft-cream);
-    color: var(--ink);
-    border: 1.5px solid var(--dusty-peach);
-    border-radius: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 13px;
-    transition: all 0.15s ease;
+    padding: 11px 8px; text-align: center; background: var(--soft-cream); color: var(--ink);
+    border: 1.5px solid var(--dusty-peach); border-radius: 14px; font-weight: 700; cursor: pointer; font-size: 12px;
   }
-  .tab:nth-child(2) { border-color: var(--pale-mint); background: #EDF3EE; }
-  .tab.active { background: var(--muted-brown); color: var(--soft-cream); border-color: var(--muted-brown); }
-  .tab:nth-child(2).active { background: #7D8B7B; color: #FAF7F1; border-color: #7D8B7B; }
+  .tab[data-tab="resep"] { border-color: var(--pale-mint); background: #EDF3EE; }
+  .tab[data-tab="sauce"] { border-color: var(--sauce-border); background: var(--sauce-bg); }
+  .tab[data-tab="coffee"] { border-color: var(--coffee-border); background: var(--coffee-bg); }
+  .tab.active[data-tab="index"] { background: var(--muted-brown); color: var(--soft-cream); border-color: var(--muted-brown); }
+  .tab.active[data-tab="resep"] { background: #7D8B7B; color: #FAF7F1; border-color: #7D8B7B; }
+  .tab.active[data-tab="sauce"] { background: var(--sauce-dark); color: #FFF9F8; border-color: var(--sauce-dark); }
+  .tab.active[data-tab="coffee"] { background: var(--coffee-dark); color: #FAF9F5; border-color: var(--coffee-dark); }
 
   .page { display: none; }
   .page.active { display: block; }
 
   .search-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
   input[type="text"], input[type="number"] {
-    padding: 8px 10px;
-    border: 1.5px solid var(--soft-warm-gray);
-    border-radius: 10px;
-    background: var(--card);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 600;
-    outline: none;
+    padding: 8px 10px; border: 1.5px solid var(--soft-warm-gray); border-radius: 10px;
+    background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; outline: none;
   }
   input[type="text"]:focus, input[type="number"]:focus { border-color: var(--muted-terracotta); }
-  #search_input { flex: 1 1 220px; }
+  .search-bar input[type="text"] { flex: 1 1 220px; }
 
   .status {
-    font-size: 12px;
-    color: var(--ink);
-    background: var(--warm-beige);
-    border: 1.5px solid var(--dusty-peach);
-    border-radius: 11px;
-    padding: 9px 13px;
-    margin-bottom: 12px;
+    font-size: 12px; color: var(--ink); background: var(--warm-beige);
+    border: 1.5px solid var(--dusty-peach); border-radius: 11px; padding: 9px 13px; margin-bottom: 12px;
   }
   .status.error { background: #F1DFDC; color: #6E3B35; border-color: var(--muted-terracotta); }
   .status.ok { background: var(--pale-mint); color: #35473A; border-color: var(--sage-gray); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
   .card {
-    background: var(--card);
-    border: 1.5px solid var(--soft-warm-gray);
-    border-radius: 14px;
-    padding: 13px 14px;
-    cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.12s ease;
+    background: var(--card); border: 1.5px solid var(--soft-warm-gray); border-radius: 14px;
+    padding: 13px 14px; cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
   }
   .card:hover { transform: translateY(-2px); border-color: var(--muted-terracotta); }
   .card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
-  .card-rating {
-    font-size: 13px;
-    color: #D98A8C;
-    letter-spacing: 0.24em;
-    min-height: 18px;
-    font-weight: 700;
-  }
+  .card-rating { font-size: 13px; color: #D98A8C; letter-spacing: 0.24em; min-height: 18px; font-weight: 700; }
 
   .detail-card {
-    background: var(--card);
-    border: 1.5px solid var(--dusty-peach);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(183, 160, 147, 0.16);
+    background: var(--card); border: 1.5px solid var(--dusty-peach); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 6px 18px rgba(183, 160, 147, 0.16);
   }
   .detail-head {
     background: linear-gradient(90deg, var(--sage-gray), var(--muted-olive), var(--dusty-peach));
-    color: #fff;
-    padding: 14px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    text-shadow: 0 1px 2px rgba(90, 74, 64, 0.25);
+    color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 8px;
   }
   .detail-head h2 { margin: 0; font-size: 18px; font-family: Georgia, serif; }
   .rating-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
   .rating-select {
-    padding: 5px 12px;
-    border-radius: 10px;
-    border: 1.5px solid var(--dusty-rose);
-    background: #FFF7F6;
-    color: #C97A7E;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    cursor: pointer;
+    padding: 5px 12px; border-radius: 10px; border: 1.5px solid var(--dusty-rose);
+    background: #FFF7F6; color: #C97A7E; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; cursor: pointer;
   }
   .rating-save-msg { font-size: 11px; font-weight: 700; color: var(--soft-cream); }
   .detail-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-
   .empty-state { text-align: center; padding: 30px 18px; color: var(--ink-soft); font-size: 14px; }
 
   .scaler-box {
-    background: var(--pale-sand);
-    border: 1.5px solid var(--soft-mustard);
-    border-radius: 14px;
-    padding: 12px 14px;
+    background: var(--pale-sand); border: 1.5px solid var(--soft-mustard); border-radius: 14px; padding: 12px 14px;
   }
-  .scaler-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+  .scaler-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
   .scaler-title { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--ink); }
   .scaler-hint { font-size: 11px; color: var(--ink-soft); }
   .quick-scales { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .ratio-badge {
-    background: var(--muted-brown);
-    color: var(--soft-cream);
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 12px;
-    margin-left: auto;
+    background: var(--muted-brown); color: var(--soft-cream); padding: 5px 11px;
+    border-radius: 999px; font-weight: 700; font-size: 12px; margin-left: auto;
   }
 
-  .two-col-grid {
-    display: grid;
-    grid-template-columns: minmax(320px, 1.15fr) minmax(0, 1.85fr);
-    gap: 14px;
-    align-items: start;
-  }
-  @media (max-width: 760px) {
-    .two-col-grid { grid-template-columns: 1fr; }
-  }
+  .two-col-grid { display: grid; grid-template-columns: minmax(320px, 1.15fr) minmax(0, 1.85fr); gap: 14px; align-items: start; }
+  @media (max-width: 760px) { .two-col-grid { grid-template-columns: 1fr; } }
 
-  .block-box {
-    background: var(--soft-cream);
-    border: 1.5px solid var(--warm-beige);
-    border-radius: 14px;
-    padding: 14px 16px;
-  }
+  .block-box { background: var(--soft-cream); border: 1.5px solid var(--warm-beige); border-radius: 14px; padding: 14px 16px; }
   .block-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    border-bottom: 1.5px solid var(--dusty-rose);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1.5px solid var(--dusty-rose);
   }
-  .block-title {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .block-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--ink-soft);
-  }
+  .block-title { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+  .block-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 
-  .ing-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-  }
+  .ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .ing-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 2px;
-    border-bottom: 1px dashed var(--warm-beige);
-    font-size: 14px;
-    line-height: 1.4;
+    display: flex; align-items: center; gap: 8px; padding: 9px 2px;
+    border-bottom: 1px dashed var(--warm-beige); font-size: 14px; line-height: 1.4;
   }
   .ing-item:last-child { border-bottom: none; }
-  .ing-item input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--sage-gray);
-    flex-shrink: 0;
-    cursor: pointer;
-  }
+  .ing-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sage-gray); flex-shrink: 0; cursor: pointer; }
   .ing-text { flex: 1; cursor: pointer; min-width: 0; }
-  .ing-item.is-checked .ing-text {
-    color: #35473A;
-    text-decoration: line-through;
-    opacity: 0.72;
-  }
+  .ing-item.is-checked .ing-text { color: #35473A; text-decoration: line-through; opacity: 0.72; }
 
-  .ing-stock-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    flex-shrink: 0;
-  }
+  .ing-stock-wrap { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
   .ing-stock-input {
-    width: 62px;
-    padding: 4px 6px !important;
-    font-size: 12px !important;
-    border-radius: 8px !important;
-    text-align: right;
-    background: var(--card) !important;
+    width: 62px; padding: 4px 6px !important; font-size: 12px !important;
+    border-radius: 8px !important; text-align: right; background: var(--card) !important;
   }
-  .ing-unit-label {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--ink-soft);
-    min-width: 24px;
-  }
-  .scaled-num {
-    background: var(--dusty-peach);
-    color: var(--ink);
-    font-weight: 700;
-    padding: 1px 5px;
-    border-radius: 6px;
-  }
-  .scaled-num.from-stock {
-    background: var(--pale-mint);
-    color: #2F4536;
-    border: 1px solid var(--sage-gray);
-  }
-  .ing-item.is-checked .scaled-num {
-    background: var(--muted-olive);
-    color: #35473A;
-  }
+  .ing-unit-label { font-size: 10px; font-weight: 700; color: var(--ink-soft); min-width: 24px; }
+  .scaled-num { background: var(--dusty-peach); color: var(--ink); font-weight: 700; padding: 1px 5px; border-radius: 6px; }
+  .scaled-num.from-stock { background: var(--pale-mint); color: #2F4536; border: 1px solid var(--sage-gray); }
+  .ing-item.is-checked .scaled-num { background: var(--muted-olive); color: #35473A; }
 
-  .steps-prose {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--ink);
-    white-space: pre-line;
-  }
+  .steps-prose { font-size: 15px; line-height: 1.75; color: var(--ink); white-space: pre-line; }
   .steps-prose p { margin: 0 0 12px; }
   .steps-prose p:last-child { margin-bottom: 0; }
+
+  /* BOARD (SAUCE & COFFEE): Sidebar LIST di KIRI (full blok, Proper Case, A-Z) + Grid Kartu */
+  .board-wrap {
+    border-radius: 18px; padding: 16px; box-shadow: 0 6px 18px rgba(90, 74, 64, 0.12);
+    border: 1.5px solid var(--warm-beige);
+  }
+  .board-wrap.theme-sauce { background: var(--sauce-bg); border-color: var(--sauce-border); }
+  .board-wrap.theme-coffee { background: var(--coffee-bg); border-color: var(--coffee-border); }
+
+  .board-banner {
+    text-align: center; padding: 12px 16px; border-radius: 12px; color: #fff;
+    font-family: Georgia, serif; font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 14px; font-weight: 600;
+  }
+  .theme-sauce .board-banner { background: var(--sauce-main); }
+  .theme-coffee .board-banner { background: var(--coffee-main); }
+
+  .board-layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 780px) { .board-layout { grid-template-columns: 1fr; } }
+
+  .board-sidebar { border-radius: 10px; padding: 0; overflow: hidden; color: #fff; position: sticky; top: 12px; }
+  .theme-sauce .board-sidebar { background: var(--sauce-main); }
+  .theme-coffee .board-sidebar { background: var(--coffee-main); }
+  .board-sidebar h3 {
+    margin: 0; padding: 11px 12px; text-align: center; font-family: Georgia, serif;
+    letter-spacing: 0.14em; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.45);
+  }
+  .sidebar-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .sidebar-item {
+    font-size: 12.5px; padding: 9px 12px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.22);
+    transition: background 0.12s; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .sidebar-item:last-child { border-bottom: none; }
+  .sidebar-item:hover { background: rgba(255,255,255,0.22); }
+  .sidebar-item span:first-child { text-transform: none; }
+  .sidebar-heart { font-size: 11px; opacity: 0.95; flex-shrink: 0; }
+
+  .board-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .mini-card {
+    background: #fff; border-radius: 10px; padding: 13px 14px; border: 1.5px solid var(--soft-warm-gray);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .theme-sauce .mini-card { border-color: var(--sauce-border); }
+  .theme-coffee .mini-card { border-color: var(--coffee-border); }
+  .mini-card.highlight { box-shadow: 0 0 0 3px rgba(217, 164, 147, 0.55); transform: translateY(-2px); }
+  .theme-coffee .mini-card.highlight { box-shadow: 0 0 0 3px rgba(136, 133, 115, 0.45); }
+
+  .mini-card-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+    margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1.5px solid #EAE5DD;
+  }
+  .mini-card-title { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+  .mini-card-hearts { font-size: 11px; color: #E0918E; letter-spacing: 1px; white-space: nowrap; }
+
+  .mini-scale-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 8px; }
+  .mini-scale-btn {
+    border: 1px solid var(--soft-warm-gray); background: var(--soft-cream); color: var(--ink);
+    border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  }
+  .mini-scale-btn.active { color: #fff; border-color: transparent; }
+  .theme-sauce .mini-scale-btn.active { background: var(--sauce-dark); }
+  .theme-coffee .mini-scale-btn.active { background: var(--coffee-dark); }
+  .mini-ratio { margin-left: auto; font-size: 10.5px; font-weight: 800; color: var(--ink-soft); }
+
+  .mini-rows { list-style: none; margin: 0; padding: 0; }
+  .mini-row {
+    display: grid; grid-template-columns: 16px 68px 1fr 72px; align-items: center; gap: 6px;
+    padding: 5px 0; border-bottom: 1px dashed #E5DFD5; font-size: 12px;
+  }
+  .mini-row:last-child { border-bottom: none; }
+  .mini-row input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; margin: 0; }
+  .theme-sauce .mini-row input[type="checkbox"] { accent-color: var(--sauce-dark); }
+  .theme-coffee .mini-row input[type="checkbox"] { accent-color: var(--coffee-dark); }
+
+  .mini-qty { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 11.5px; }
+  .mini-qty.scaled { background: var(--pale-sand); padding: 1px 5px; border-radius: 5px; }
+  .mini-qty.from-stock { background: var(--pale-mint); color: #2F4536; padding: 1px 5px; border-radius: 5px; }
+  .mini-ing { color: var(--ink-soft); cursor: pointer; min-width: 0; }
+  .mini-stock-input {
+    width: 70px; padding: 3px 5px !important; font-size: 11px !important;
+    border-radius: 7px !important; text-align: right; background: var(--soft-cream) !important;
+  }
+  .mini-row.checked .mini-qty, .mini-row.checked .mini-ing { text-decoration: line-through; opacity: 0.55; }
 </style>
 </head>
 <body>
@@ -404,17 +337,20 @@
       </div>
       <div>
         <h1>Kumpulan Resep</h1>
-        <p>Read-only dari sheet Index • Checkbox &amp; konversi hanya di perangkat ini</p>
+        <p>Index, Konverter, Sauce (Sheet 1) &amp; Coffee (Sheet 2)</p>
       </div>
     </div>
-    <button type="button" class="btn" id="btn_refresh" onclick="loadRecipes()">Refresh dari Sheet</button>
+    <button type="button" class="btn" id="btn_refresh" onclick="refreshAll()">Refresh dari Sheet</button>
   </div>
 
   <div class="tabs">
-    <div class="tab active" id="tab_btn_index" onclick="bukaTab('index')">1. INDEX RESEP</div>
-    <div class="tab" id="tab_btn_resep" onclick="bukaTab('resep')">2. RESEP &amp; KONVERTER</div>
+    <div class="tab active" data-tab="index" id="tab_btn_index" onclick="bukaTab('index')">1. INDEX RESEP</div>
+    <div class="tab" data-tab="resep" id="tab_btn_resep" onclick="bukaTab('resep')">2. RESEP &amp; KONVERTER</div>
+    <div class="tab" data-tab="sauce" id="tab_btn_sauce" onclick="bukaTab('sauce')">3. SAUCE RECIPE</div>
+    <div class="tab" data-tab="coffee" id="tab_btn_coffee" onclick="bukaTab('coffee')">4. COFFEE RECIPE</div>
   </div>
 
+  <!-- TAB 1: INDEX -->
   <div class="page active" id="page_index">
     <div class="search-bar">
       <input type="text" id="search_input" placeholder="Cari nama resep atau bahan..." oninput="renderList()">
@@ -425,6 +361,7 @@
     <div class="grid" id="recipe_grid"></div>
   </div>
 
+  <!-- TAB 2: DETAIL RESEP & KONVERTER -->
   <div class="page" id="page_resep">
     <div class="detail-card" id="detail_card" style="display:none;">
       <div class="detail-head">
@@ -449,7 +386,7 @@
         <div class="scaler-box">
           <div class="scaler-top">
             <span class="scaler-title">Skala Resep Cepat</span>
-            <span class="scaler-hint">Isi stok di samping bahan tertentu untuk menghitung rasio otomatis</span>
+            <span class="scaler-hint">Isi stok (termasuk 1/2, 1/4, desimal) di samping bahan untuk menghitung rasio otomatis</span>
           </div>
           <div class="quick-scales">
             <button type="button" class="btn-chip" data-scale="0.5" onclick="setScale(0.5)">0.5x</button>
@@ -488,12 +425,55 @@
       <button type="button" class="btn-chip active" onclick="bukaTab('index')">Pilih Resep di Tab Index</button>
     </div>
   </div>
+
+  <!-- TAB 3: SAUCE RECIPE (SHEET 1) -->
+  <div class="page" id="page_sauce">
+    <div class="search-bar">
+      <input type="text" id="sauce_search" placeholder="Cari saus atau bahan saus..." oninput="renderBoard('sauce')">
+      <button type="button" class="btn-chip active" id="sauce_chip_all" onclick="setBoardFilter('sauce', 'all')">Semua</button>
+      <button type="button" class="btn-chip" id="sauce_chip_fav" onclick="setBoardFilter('sauce', 'fav')">Favorit ❤︎</button>
+      <button type="button" class="btn-chip" onclick="resetBoardChecks('sauce')">Reset Checklist</button>
+    </div>
+    <div class="status" id="sauce_status">Menampilkan data Sauce Recipe (Sheet 1).</div>
+    <div class="board-wrap theme-sauce">
+      <div class="board-banner">SAUCE RECIPE</div>
+      <div class="board-layout">
+        <aside class="board-sidebar">
+          <h3>LIST</h3>
+          <ul class="sidebar-list" id="sauce_sidebar"></ul>
+        </aside>
+        <div class="board-cards" id="sauce_cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: COFFEE RECIPE (SHEET 2) -->
+  <div class="page" id="page_coffee">
+    <div class="search-bar">
+      <input type="text" id="coffee_search" placeholder="Cari resep kopi atau bahan..." oninput="renderBoard('coffee')">
+      <button type="button" class="btn-chip active" id="coffee_chip_all" onclick="setBoardFilter('coffee', 'all')">Semua</button>
+      <button type="button" class="btn-chip" id="coffee_chip_fav" onclick="setBoardFilter('coffee', 'fav')">Favorit ❤︎</button>
+      <button type="button" class="btn-chip" onclick="resetBoardChecks('coffee')">Reset Checklist</button>
+    </div>
+    <div class="status" id="coffee_status">Menampilkan data Coffee Recipe (Sheet 2).</div>
+    <div class="board-wrap theme-coffee">
+      <div class="board-banner">COFFEE RECIPE</div>
+      <div class="board-layout">
+        <aside class="board-sidebar">
+          <h3>LIST</h3>
+          <ul class="sidebar-list" id="coffee_sidebar"></ul>
+        </aside>
+        <div class="board-cards" id="coffee_cards"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
   const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzcJp1VqwN2yvTKamR4oLD7nEons_5w_C24fOhp0EWxvxlzPL_f_WXXOH_fxBviBcTp/exec';
-  const CACHE_KEY = 'resep_cache_v18';
-  const CHECKS_KEY = 'resep_checks_v18';
+  const CACHE_KEY = 'resep_cache_v21';
+  const CHECKS_KEY = 'resep_checks_v21';
+  const BOARD_CHECKS_KEY = 'resep_board_checks_v4';
 
   const memoryStorage = {};
   function safeGet(key) {
@@ -513,18 +493,169 @@
   let anchorStock = null;
   let anchorStockRaw = '';
 
-  const UNIT_REGEX = /([\u00BC-\u00BE\u2150-\u215E]|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)\s*(gr|gram|g|kg|ml|l|liter|sdm|sdt|siung|butir|buah|lembar|lbr|ruas|ekor|batang|potong|pcs|bungkus|bks|sendok)/gi;
-  const FIRST_UNIT_REGEX = /([\u00BC-\u00BE\u2150-\u215E]|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)\s*(gr|gram|g|kg|ml|l|liter|sdm|sdt|siung|butir|buah|lembar|lbr|ruas|ekor|batang|potong|pcs|bungkus|bks|sendok)/i;
+  const boardFilter = { sauce: 'all', coffee: 'all' };
+  const boardScales = { sauce: {}, coffee: {} };
+
+  const DEFAULT_SAUCE_RECIPES = [
+    { name: 'Crispy Spicy Beef', rating: '', items: [
+      { qty: '3 siung', name: 'Bawang Putih' }, { qty: '1/2', name: 'B Bombay' }, { qty: '3 cm', name: 'Jahe Parut' },
+      { qty: '3 sdm', name: 'Kecap Asin' }, { qty: '1 sdm', name: 'Kecap Manis' }, { qty: '2 sdm', name: 'Saus Tomat' },
+      { qty: '2 sdm', name: 'Angciu' }, { qty: '4 sdm', name: 'Gula' }
+    ]},
+    { name: 'Saus Tumis', rating: '', items: [
+      { qty: '1 sdm', name: 'Saus Tiram' }, { qty: '1/2 sdm', name: 'Kecap Inggris' }, { qty: '1/2 sdt', name: 'Kaldu Ayam' },
+      { qty: '1 sdm', name: 'Minyak Wijen' }, { qty: '1 sdm', name: 'Kecap Asin' }, { qty: '100 ml', name: 'Air' }
+    ]},
+    { name: 'Saus Tare', rating: '', items: [
+      { qty: '6 sdm', name: 'Kecap Asin' }, { qty: '5 sdm', name: 'Mirin' }, { qty: '2-3 sdm', name: 'Gula Pasir' },
+      { qty: '2 siung', name: 'Bawang Putih Parut' }, { qty: '1 ruas', name: 'Jahe Parut' }
+    ]},
+    { name: 'Saus Inggris', rating: '', items: [
+      { qty: '4 sdm', name: 'Kecap Inggris' }, { qty: '2 sdm', name: 'Saus Tiram' }, { qty: '2 sdm', name: 'Kecap Manis' }
+    ]},
+    { name: 'Yangnyeom Chicken', rating: '', items: [
+      { qty: '2 sdt', name: 'Minyak Goreng' }, { qty: '3 siung', name: 'Bawang Putih Cincang' }, { qty: '5 sdm', name: 'Saus Tomat' },
+      { qty: '5 sdm', name: 'Rice Syrup' }, { qty: '4 sdm', name: 'Gochujang' }, { qty: '2 sdt', name: 'Cuka Putih' }
+    ]},
+    { name: 'Vinaigrette Dressing', rating: '', items: [
+      { qty: '6 sdm', name: 'Olive Oil / Extra Virgin Olive Oil' }, { qty: '2 sdm', name: 'Air perasan lemon / Cuka apel' },
+      { qty: '1 sdt', name: 'Dijon mustard / Mustard biasa' }, { qty: '1 sdt', name: 'Madu' },
+      { qty: '1 siung', name: 'Bawang putih cincang halus' }, { qty: '1/4 sdt', name: 'Garam' }, { qty: '1/4 sdt', name: 'Merica bubuk' }
+    ]}
+  ];
+
+  const DEFAULT_COFFEE_RECIPES = [
+    { name: 'Kopi Susu Gula Aren V1', rating: '', items: [
+      { qty: '20 gr', name: 'Nescafe' }, { qty: '25 gr', name: 'Krimer' }, { qty: '100 ml', name: 'Susu UHT' },
+      { qty: '15 ml', name: 'Gula Aren Cair' }, { qty: '10 ml', name: 'Sirup Irish' }, { qty: 'qs', name: 'Es Batu' }
+    ]},
+    { name: 'Kopi Susu Gula Aren V2', rating: '❤︎ ❤︎ ❤︎ ❤︎ ❤︎', items: [
+      { qty: '5 g', name: 'Kopi Instan' }, { qty: '25 g', name: 'Krimer' }, { qty: '23 g', name: 'Gula Aren' },
+      { qty: '100 ml', name: 'Es Batu + UHT' }
+    ]},
+    { name: 'Caramel Butter Cream', rating: '', items: [
+      { qty: '50 ml', name: 'Whipped Cream Cair' }, { qty: '30 ml', name: 'Susu Cair' }, { qty: '20 ml', name: 'Caramel Sauce' },
+      { qty: '10 gr', name: 'Butter' }, { qty: '5 gr', name: 'Kopi Instan' }, { qty: '50 ml', name: 'Air' }, { qty: '120 ml', name: 'Susu Cair' }
+    ]},
+    { name: 'Caramel Macchiato', rating: '', items: [
+      { qty: '5 gr', name: 'Kopi Instan' }, { qty: '25 gr', name: 'Krimer' }, { qty: '60 ml', name: 'Air Panas' },
+      { qty: '20 ml', name: 'Vanilla Syrup' }, { qty: '', name: 'Es Batu' }
+    ]},
+    { name: 'Coffee Shaken Low Budget', rating: '', items: [
+      { qty: '5 gr', name: 'Kopi Instan' }, { qty: '20 gr', name: 'Krimer' }, { qty: '15 gr', name: 'Gula Pasir' },
+      { qty: '120 ml', name: 'Air Hangat' }, { qty: '', name: 'Es Batu, Shake' }
+    ]},
+    { name: 'Salted Caramel Coffee Low Budget', rating: '', items: [
+      { qty: '50 gr', name: 'Krimer' }, { qty: '100 ml', name: 'Air Panas' }, { qty: '100 ml', name: 'Air Dingin' },
+      { qty: '10 gr', name: 'Kopi Instan' }, { qty: '120 ml', name: 'Air Panas' }
+    ]}
+  ];
+
+  const boardData = { sauce: DEFAULT_SAUCE_RECIPES, coffee: DEFAULT_COFFEE_RECIPES };
+
   const SECTION_REGEX = /^(cara membuatnya|bahan|bahan-bahan|ingredients|directions|langkah)[:：]?$/i;
   const NOISE_REGEX = /^(false|true|«\s*back|threads\s+\S+.*)$/i;
 
-  const UNICODE_FRACTIONS = {
+  const UNICODE_FRAC_MAP = {
     '\u00BC': 0.25, '\u00BD': 0.5, '\u00BE': 0.75,
-    '\u2153': 1/3, '\u2154': 2/3,
+    '\u2153': 1 / 3, '\u2154': 2 / 3,
     '\u2155': 0.2, '\u2156': 0.4, '\u2157': 0.6, '\u2158': 0.8,
-    '\u2159': 1/6, '\u215A': 5/6,
+    '\u2159': 1 / 6, '\u215A': 5 / 6,
     '\u215B': 0.125, '\u215C': 0.375, '\u215D': 0.625, '\u215E': 0.875
   };
+
+  function normalizeFracText_(raw) {
+    return String(raw || '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/[\u00BC-\u00BE\u2150-\u215E]/g, ch => ' ' + UNICODE_FRAC_MAP[ch] + ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function splitLeadingQty_(raw) {
+    const s = normalizeFracText_(raw);
+    if (!s) return { numStr: '', rest: '' };
+
+    let m = s.match(/^(\d+)\s+(\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?)(.*)$/);
+    if (m) {
+      return { numStr: m[1] + ' ' + m[2].replace(/\s+/g, ''), rest: m[3] || '' };
+    }
+
+    m = s.match(/^(\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?)(.*)$/);
+    if (m) {
+      return { numStr: m[1].replace(/\s+/g, ''), rest: m[2] || '' };
+    }
+
+    m = s.match(/^(\d+(?:[.,]\d+)?)(.*)$/);
+    if (m) {
+      return { numStr: m[1], rest: m[2] || '' };
+    }
+
+    return { numStr: '', rest: s };
+  }
+
+  function parseQty(raw) {
+    const s = normalizeFracText_(raw).replace(',', '.');
+    if (!s) return 0;
+
+    const mixed = s.match(/^(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+    if (mixed) {
+      const den = Number(mixed[3]);
+      return den ? Number(mixed[1]) + Number(mixed[2]) / den : 0;
+    }
+
+    const frac = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+    if (frac) {
+      const den = Number(frac[2]);
+      return den ? Number(frac[1]) / den : 0;
+    }
+
+    const num = parseFloat(s);
+    return Number.isFinite(num) ? num : 0;
+  }
+
+  function formatQty(num) {
+    if (!isFinite(num) || num <= 0) return '0';
+    if (num >= 100) return Math.round(num).toLocaleString('id-ID');
+    return Number(num.toFixed(2)).toLocaleString('id-ID');
+  }
+
+  const UNIT_WORDS_RE = /(gr|gram|g|kg|ml|l|liter|sdm|sdt|siung|butir|buah|lembar|lbr|ruas|ekor|batang|potong|pcs|bungkus|bks|sendok)/i;
+
+  function extractFirstQty(line) {
+    const { numStr, rest } = splitLeadingQty_(line);
+    if (!numStr) return null;
+    const val = parseQty(numStr);
+    if (!val || val <= 0) return null;
+    const uMatch = String(rest || '').trim().match(new RegExp('^' + UNIT_WORDS_RE.source, 'i'));
+    return { val, unit: uMatch ? uMatch[1] : '' };
+  }
+
+  function scaleLineHtml(text, isFromStock) {
+    const safe = escapeHtml(text);
+    if (Math.abs(currentScale - 1) < 0.001) return safe;
+    const cls = isFromStock ? 'scaled-num from-stock' : 'scaled-num';
+    const { numStr, rest } = splitLeadingQty_(text);
+    const val = parseQty(numStr);
+    if (!val) return safe;
+    const uMatch = String(rest || '').trim().match(new RegExp('^' + UNIT_WORDS_RE.source + '(.*)$', 'i'));
+    if (!uMatch) return safe;
+    const scaled = `<span class="${cls}">${formatQty(val * currentScale)} ${escapeHtml(uMatch[1])}</span>`;
+    return scaled + escapeHtml(uMatch[2] || '');
+  }
+
+  function toProperCaseRecipe_(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!s) return '';
+    const keepUpper = new Set(['V1', 'V2', 'V3', 'UHT', 'BBQ', 'DIY', 'VIP']);
+    const minorWords = new Set(['dan', 'atau', 'di', 'ke', 'dari', 'untuk', 'dengan', 'ala', 'of', 'and', 'or', 'the', 'with']);
+    return s.toLowerCase().split(' ').map((word, idx) => {
+      const upper = word.toUpperCase();
+      if (keepUpper.has(upper)) return upper;
+      if (idx > 0 && minorWords.has(word)) return word;
+      return word.replace(/^([^a-zA-Z0-9\u00C0-\u024F]*)([a-zA-Z0-9\u00C0-\u024F])/, (_, pre, ch) => pre + ch.toUpperCase());
+    }).join(' ');
+  }
 
   function setStatus(msg, type = '') {
     const el = document.getElementById('status_text');
@@ -533,13 +664,198 @@
   }
 
   function bukaTab(tabKey) {
-    const isIndex = tabKey === 'index';
-    document.getElementById('tab_btn_index').classList.toggle('active', isIndex);
-    document.getElementById('tab_btn_resep').classList.toggle('active', !isIndex);
-    document.getElementById('page_index').classList.toggle('active', isIndex);
-    document.getElementById('page_resep').classList.toggle('active', !isIndex);
+    ['index', 'resep', 'sauce', 'coffee'].forEach(k => {
+      document.getElementById(`tab_btn_${k}`).classList.toggle('active', k === tabKey);
+      document.getElementById(`page_${k}`).classList.toggle('active', k === tabKey);
+    });
   }
 
+  function refreshAll() {
+    loadRecipes();
+    loadBoardFromSheet('sauce', '1');
+    loadBoardFromSheet('coffee', '2');
+  }
+
+  /* ---------- BOARD (SAUCE & COFFEE) ---------- */
+  function hasFavoriteHeart(rating) { return /[♥♡❤]/.test(String(rating || '')); }
+
+  function setBoardFilter(board, mode) {
+    boardFilter[board] = mode;
+    document.getElementById(`${board}_chip_all`).classList.toggle('active', mode === 'all');
+    document.getElementById(`${board}_chip_fav`).classList.toggle('active', mode === 'fav');
+    renderBoard(board);
+  }
+
+  function setBoardScale(board, recipeName, scale) {
+    boardScales[board][recipeName] = { scale: Number(scale) || 1, anchorIdx: null, raw: '' };
+    renderBoard(board);
+  }
+
+  function resetBoardScale(board, recipeName) {
+    delete boardScales[board][recipeName];
+    renderBoard(board);
+  }
+
+  function onBoardStockInput(board, recipeName, itemIdx, qtyStr, rawVal) {
+    const clean = String(rawVal || '').replace(/[^0-9.,\/\u00BC-\u00BE\u2150-\u215E\s]/g, '');
+    const baseNum = parseQty(qtyStr);
+    const have = parseQty(clean);
+
+    if (!clean.trim() || !have || have <= 0 || !baseNum) {
+      delete boardScales[board][recipeName];
+      renderBoard(board, `${recipeName}::${itemIdx}`);
+      return;
+    }
+
+    boardScales[board][recipeName] = {
+      scale: have / baseNum,
+      anchorIdx: itemIdx,
+      raw: clean
+    };
+    renderBoard(board, `${recipeName}::${itemIdx}`);
+  }
+
+  function scaleBoardQty(qtyStr, scale) {
+    const raw = String(qtyStr || '').replace(/\u00A0/g, ' ').trim();
+    if (!raw || Math.abs(scale - 1) < 0.001) return raw;
+    const { numStr, rest } = splitLeadingQty_(raw);
+    const num = parseQty(numStr);
+    if (!num) return raw;
+    const scaled = num * scale;
+    const suffix = rest ? (rest.startsWith(' ') ? rest : ' ' + rest) : '';
+    return `${formatQty(scaled)}${suffix}`;
+  }
+
+  function loadBoardChecks() {
+    try { return JSON.parse(safeGet(BOARD_CHECKS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function toggleBoardCheck(board, recipeName, itemIdx) {
+    const map = loadBoardChecks();
+    const key = `${board}::${recipeName}::${itemIdx}`;
+    if (map[key]) delete map[key]; else map[key] = true;
+    safeSet(BOARD_CHECKS_KEY, JSON.stringify(map));
+    renderBoard(board);
+  }
+  function resetBoardChecks(board) {
+    const map = loadBoardChecks();
+    Object.keys(map).forEach(k => { if (k.startsWith(board + '::')) delete map[k]; });
+    safeSet(BOARD_CHECKS_KEY, JSON.stringify(map));
+    renderBoard(board);
+  }
+
+  function slugId(board, name) {
+    return `${board}_card_` + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  }
+  function jumpToBoardCard(board, name) {
+    const el = document.getElementById(slugId(board, name));
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('highlight');
+    setTimeout(() => el.classList.remove('highlight'), 1400);
+  }
+
+  function renderBoard(board, focusKey = null) {
+    const list = boardData[board] || [];
+    const q = (document.getElementById(`${board}_search`).value || '').trim().toLowerCase();
+    const mode = boardFilter[board] || 'all';
+    const checks = loadBoardChecks();
+
+    const filtered = list.filter(r => {
+      if (mode === 'fav' && !hasFavoriteHeart(r.rating)) return false;
+      if (!q) return true;
+      return r.name.toLowerCase().includes(q) ||
+             (r.items || []).some(it => `${it.qty || ''} ${it.name || ''}`.toLowerCase().includes(q));
+    });
+
+    const cardsEl = document.getElementById(`${board}_cards`);
+    const sideEl = document.getElementById(`${board}_sidebar`);
+
+    cardsEl.innerHTML = filtered.length
+      ? filtered.map(r => {
+          const id = slugId(board, r.name);
+          const sc = boardScales[board][r.name] || { scale: 1, anchorIdx: null, raw: '' };
+          const isScaled = Math.abs(sc.scale - 1) >= 0.001;
+          const isFromStock = sc.anchorIdx !== null;
+
+          const rowsHtml = (r.items || []).map((it, idx) => {
+            const checked = !!checks[`${board}::${r.name}::${idx}`];
+            const qtyText = String(it.qty || '').replace(/\u00A0/g, ' ').trim();
+            const dispQty = scaleBoardQty(qtyText, sc.scale);
+            const qtyCls = isFromStock ? 'mini-qty from-stock' : (isScaled ? 'mini-qty scaled' : 'mini-qty');
+            const inputVal = sc.anchorIdx === idx ? sc.raw : '';
+            const canStock = parseQty(qtyText) > 0;
+            return `
+              <li class="mini-row ${checked ? 'checked' : ''}">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBoardCheck('${board}', '${escapeAttr(r.name)}', ${idx})">
+                <span class="${qtyCls}">${escapeHtml(dispQty)}</span>
+                <span class="mini-ing" onclick="toggleBoardCheck('${board}', '${escapeAttr(r.name)}', ${idx})">${escapeHtml(it.name || '')}</span>
+                ${canStock
+                  ? `<input type="text" inputmode="decimal" class="mini-stock-input" data-board-stock="${escapeHtml(r.name)}::${idx}" placeholder="stok" value="${escapeHtml(inputVal)}" oninput="onBoardStockInput('${board}', '${escapeAttr(r.name)}', ${idx}, '${escapeAttr(qtyText)}', this.value)">`
+                  : `<span></span>`}
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <article class="mini-card" id="${id}">
+              <div class="mini-card-head">
+                <h4 class="mini-card-title">${escapeHtml(r.name)}</h4>
+                ${r.rating ? `<span class="mini-card-hearts">${escapeHtml(formatHearts(r.rating))}</span>` : ''}
+              </div>
+              <div class="mini-scale-bar">
+                <button type="button" class="mini-scale-btn ${!isFromStock && Math.abs(sc.scale - 0.5) < 0.01 ? 'active' : ''}" onclick="setBoardScale('${board}', '${escapeAttr(r.name)}', 0.5)">0.5x</button>
+                <button type="button" class="mini-scale-btn ${!isFromStock && Math.abs(sc.scale - 1) < 0.01 ? 'active' : ''}" onclick="setBoardScale('${board}', '${escapeAttr(r.name)}', 1)">1x</button>
+                <button type="button" class="mini-scale-btn ${!isFromStock && Math.abs(sc.scale - 2) < 0.01 ? 'active' : ''}" onclick="setBoardScale('${board}', '${escapeAttr(r.name)}', 2)">2x</button>
+                <button type="button" class="mini-scale-btn" onclick="resetBoardScale('${board}', '${escapeAttr(r.name)}')">Reset</button>
+                <span class="mini-ratio">${sc.scale.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}x</span>
+              </div>
+              <ul class="mini-rows">${rowsHtml}</ul>
+            </article>
+          `;
+        }).join('')
+      : `<p style="color:var(--ink-soft);font-size:13px;">Tidak ada resep yang cocok.</p>`;
+
+    const sortedList = [...filtered].sort((a, b) =>
+      toProperCaseRecipe_(a.name).localeCompare(toProperCaseRecipe_(b.name), 'id', { sensitivity: 'base' })
+    );
+
+    sideEl.innerHTML = sortedList.length
+      ? sortedList.map(r => `
+          <li class="sidebar-item" onclick="jumpToBoardCard('${board}', '${escapeAttr(r.name)}')">
+            <span>${escapeHtml(toProperCaseRecipe_(r.name))}</span>
+            ${hasFavoriteHeart(r.rating) ? `<span class="sidebar-heart">❤︎</span>` : ''}
+          </li>
+        `).join('')
+      : `<li class="sidebar-item" style="cursor:default;opacity:0.8;">Kosong</li>`;
+
+    if (focusKey) {
+      const inp = cardsEl.querySelector(`[data-board-stock="${CSS.escape(focusKey)}"]`);
+      if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+    }
+  }
+
+  async function loadBoardFromSheet(board, sheetTabName) {
+    const statusEl = document.getElementById(`${board}_status`);
+    try {
+      const res = await fetchWithTimeout(`${SHEET_API_URL}?sheet=${encodeURIComponent(sheetTabName)}&_=${Date.now()}`, 10000);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json && Array.isArray(json.items) && json.items.length > 0) {
+        boardData[board] = json.items;
+        statusEl.innerText = `Tersinkron dari Sheet ${sheetTabName} (${json.items.length} resep).`;
+        statusEl.className = 'status ok';
+        renderBoard(board);
+      } else {
+        throw new Error('fallback');
+      }
+    } catch (e) {
+      statusEl.innerText = `Menampilkan data preview ${board === 'sauce' ? 'Sauce (Sheet 1)' : 'Coffee (Sheet 2)'} (${boardData[board].length} resep).`;
+      statusEl.className = 'status';
+      renderBoard(board);
+    }
+  }
+
+  /* ---------- INDEX & DETAIL RESEP ---------- */
   function loadChecksMap() {
     try { return JSON.parse(safeGet(CHECKS_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
@@ -648,13 +964,10 @@
 
   function splitLines(recipe) {
     const rawIngredients = Array.isArray(recipe.ingredients) && recipe.ingredients.length
-      ? recipe.ingredients
-      : (recipe.lines || []);
-
+      ? recipe.ingredients : (recipe.lines || []);
     const ingredients = [];
     const directions = Array.isArray(recipe.directions) ? [...recipe.directions] : [];
     let inDirections = false;
-
     for (const raw of rawIngredients) {
       const line = String(raw || '').trim();
       if (!line || NOISE_REGEX.test(line)) continue;
@@ -666,7 +979,6 @@
       if (inDirections) directions.push(line);
       else ingredients.push(line);
     }
-
     const HEART_PREFIX_REGEX = /^[\s\u2665\u2661\u2764\uFE0E\uFE0F\u{1F493}-\u{1F49F}]+/u;
     const mergedSteps = [];
     for (const d of directions) {
@@ -680,7 +992,6 @@
         else mergedSteps.push(clean);
       }
     }
-
     return { ingredients, steps: mergedSteps };
   }
 
@@ -688,24 +999,20 @@
     const name = decodeURIComponent(encodedName);
     const r = allRecipes.find(x => x.name === name);
     if (!r) return;
-
     activeRecipe = r;
-    anchorIndex = null;
-    anchorStock = null;
-    anchorStockRaw = '';
+    anchorIndex = null; anchorStock = null; anchorStockRaw = '';
     document.getElementById('empty_resep_state').style.display = 'none';
     document.getElementById('detail_card').style.display = 'block';
     document.getElementById('detail_title').innerText = r.name;
     syncRatingSelect(r.rating || '');
     document.getElementById('rating_save_msg').innerText = '';
-    document.getElementById('tab_btn_resep').innerText = `2. RESEP: ${r.name.slice(0, 18)}${r.name.length > 18 ? '…' : ''}`;
+    document.getElementById('tab_btn_resep').innerText = `2. RESEP: ${r.name.slice(0, 14)}${r.name.length > 14 ? '…' : ''}`;
     setScale(1);
     bukaTab('resep');
 
     const hasData = (Array.isArray(r.ingredients) && r.ingredients.length > 0) ||
                     (Array.isArray(r.directions) && r.directions.length > 0) ||
                     (Array.isArray(r.lines) && r.lines.length > 0);
-
     if (!hasData) {
       document.getElementById('detail_lines').innerHTML = `<li class="ing-item" style="color:var(--ink-soft);">Memuat isi resep dari Sheet...</li>`;
       document.getElementById('detail_directions').innerHTML = '';
@@ -727,15 +1034,10 @@
   }
 
   function setScale(s) {
-    currentScale = s;
-    anchorIndex = null;
-    anchorStock = null;
-    anchorStockRaw = '';
-    updateScaleBadge(false);
-    renderDetailLines();
+    currentScale = s; anchorIndex = null; anchorStock = null; anchorStockRaw = '';
+    updateScaleBadge(false); renderDetailLines();
   }
   function resetScale() { setScale(1); }
-
   function updateScaleBadge(isFromStock) {
     document.getElementById('ratio_badge').innerText =
       currentScale.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'x';
@@ -743,6 +1045,8 @@
       btn.classList.toggle('active', !isFromStock && Math.abs(parseFloat(btn.dataset.scale) - currentScale) < 0.001);
     });
   }
+  const FIRST_UNIT_REGEX = /^\s*(?:(\d+(?:[.,]\d+)?\s+\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[\u00BC-\u00BE\u2150-\u215E]))\s*(gr|gram|g|kg|ml|l|liter|sdm|sdt|siung|butir|buah|lembar|lbr|ruas|ekor|batang|potong|pcs|bungkus|bks|sendok)\b/i;
+  const UNIT_REGEX = /(?:(\d+(?:[.,]\d+)?\s+\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[\u00BC-\u00BE\u2150-\u215E]))\s*(gr|gram|g|kg|ml|l|liter|sdm|sdt|siung|butir|buah|lembar|lbr|ruas|ekor|batang|potong|pcs|bungkus|bks|sendok)\b/gi;
 
   function extractFirstQty(line) {
     const m = String(line || '').match(FIRST_UNIT_REGEX);
@@ -750,84 +1054,52 @@
     const val = parseQty(m[1]);
     return val > 0 ? { val, unit: m[2] } : null;
   }
-
   function onStockInput(idx, valStr, baseVal) {
-    const cleanStr = String(valStr || '').replace(/[^0-9.,\/\u00BC-\u00BE\u2150-\u215E]/g, '');
+    const cleanStr = String(valStr || '').replace(/[^0-9.,\/\u00BC-\u00BE\u2150-\u215E\s]/g, '');
     anchorStockRaw = cleanStr;
     const have = parseQty(cleanStr);
-
     document.querySelectorAll('[data-stock-idx]').forEach(inp => {
       if (Number(inp.dataset.stockIdx) !== idx) inp.value = '';
     });
-
-    if (!cleanStr || !have || have <= 0 || !baseVal) {
-      if (anchorIndex === idx || !cleanStr) {
-        anchorIndex = null;
-        anchorStock = null;
-        currentScale = 1;
-        updateScaleBadge(false);
+    if (!cleanStr.trim() || !have || have <= 0 || !baseVal) {
+      if (anchorIndex === idx || !cleanStr.trim()) {
+        anchorIndex = null; anchorStock = null; currentScale = 1; updateScaleBadge(false);
       }
       refreshScaledTexts(false);
       return;
     }
-    anchorIndex = idx;
-    anchorStock = have;
-    currentScale = have / baseVal;
-    updateScaleBadge(true);
-    refreshScaledTexts(true);
+    anchorIndex = idx; anchorStock = have; currentScale = have / baseVal;
+    updateScaleBadge(true); refreshScaledTexts(true);
   }
-
   function refreshScaledTexts(isFromStock) {
     if (!activeRecipe) return;
     const { ingredients, steps } = splitLines(activeRecipe);
-    const ingEl = document.getElementById('detail_lines');
-    ingEl.querySelectorAll('.ing-text').forEach((span, idx) => {
-      if (idx < ingredients.length) {
-        span.innerHTML = scaleLineHtml(ingredients[idx], isFromStock);
-      }
+    document.getElementById('detail_lines').querySelectorAll('.ing-text').forEach((span, idx) => {
+      if (idx < ingredients.length) span.innerHTML = scaleLineHtml(ingredients[idx], isFromStock);
     });
     const dirEl = document.getElementById('detail_directions');
     dirEl.innerHTML = steps.length
       ? steps.map(s => `<p>${scaleLineHtml(s, isFromStock)}</p>`).join('')
       : `<p style="color:var(--ink-soft);">Tidak ada langkah terpisah.</p>`;
   }
-
-  function parseQty(raw) {
-    const s = String(raw || '').trim().replace(',', '.');
-    if (Object.prototype.hasOwnProperty.call(UNICODE_FRACTIONS, s)) {
-      return UNICODE_FRACTIONS[s];
-    }
-    if (s.includes('/')) {
-      const [a, b] = s.split('/').map(Number);
-      return b ? a / b : 0;
-    }
-    return parseFloat(s) || 0;
-  }
-
-  function formatQty(num) {
-    if (num >= 100) return Math.round(num).toLocaleString('id-ID');
-    return Number(num.toFixed(1)).toLocaleString('id-ID');
-  }
-
   function scaleLineHtml(text, isFromStock) {
     const safe = escapeHtml(text);
     if (Math.abs(currentScale - 1) < 0.001) return safe;
     const cls = isFromStock ? 'scaled-num from-stock' : 'scaled-num';
-    return safe.replace(UNIT_REGEX, (match, qtyStr, unit) => {
-      const val = parseQty(qtyStr);
-      if (!val) return match;
-      return `<span class="${cls}">${formatQty(val * currentScale)} ${unit}</span>`;
-    });
+    const { numStr, rest } = splitLeadingQty_(text);
+    const val = parseQty(numStr);
+    if (!val) return safe;
+    const uMatch = String(rest || '').trim().match(new RegExp('^' + UNIT_WORDS_RE.source + '(.*)$', 'i'));
+    if (!uMatch) return safe;
+    const scaled = `<span class="${cls}">${formatQty(val * currentScale)} ${escapeHtml(uMatch[1])}</span>`;
+    return scaled + escapeHtml(uMatch[2] || '');
   }
-
   function renderDetailLines(focusIdx = null) {
     if (!activeRecipe) return;
     const { ingredients, steps } = splitLines(activeRecipe);
     const checkedSet = getCheckedSet(activeRecipe.name);
     const isFromStock = anchorIndex !== null && anchorStock !== null;
-
     document.getElementById('chk_progress').innerText = `${checkedSet.size}/${ingredients.length}`;
-
     const ingEl = document.getElementById('detail_lines');
     ingEl.innerHTML = ingredients.length
       ? ingredients.map((l, idx) => {
@@ -836,30 +1108,16 @@
           const inputVal = (anchorIndex === idx && anchorStockRaw !== '') ? anchorStockRaw : '';
           const stockControl = qty
             ? `<div class="ing-stock-wrap" onclick="event.stopPropagation()">
-                 <input type="text" inputmode="decimal" class="ing-stock-input" data-stock-idx="${idx}" placeholder="stok" value="${escapeHtml(String(inputVal))}"
-                        oninput="onStockInput(${idx}, this.value, ${qty.val})">
+                 <input type="text" inputmode="decimal" class="ing-stock-input" data-stock-idx="${idx}" placeholder="stok" value="${escapeHtml(String(inputVal))}" oninput="onStockInput(${idx}, this.value, ${qty.val})">
                  <span class="ing-unit-label">${escapeHtml(qty.unit)}</span>
-               </div>`
-            : '';
-          return `
-            <li class="ing-item ${isChk ? 'is-checked' : ''}">
-              <input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleLineCheck(${idx}, event)">
-              <span class="ing-text" onclick="toggleLineCheck(${idx}, event)">${scaleLineHtml(l, isFromStock)}</span>
-              ${stockControl}
-            </li>
-          `;
+               </div>` : '';
+          return `<li class="ing-item ${isChk ? 'is-checked' : ''}"><input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleLineCheck(${idx}, event)"><span class="ing-text" onclick="toggleLineCheck(${idx}, event)">${scaleLineHtml(l, isFromStock)}</span>${stockControl}</li>`;
         }).join('')
       : `<li class="ing-item" style="color:var(--ink-soft);">Belum ada daftar bahan di sheet ini.</li>`;
-
     if (focusIdx !== null) {
       const inp = ingEl.querySelector(`[data-stock-idx="${focusIdx}"]`);
-      if (inp) {
-        inp.focus();
-        const len = inp.value.length;
-        try { inp.setSelectionRange(len, len); } catch (e) {}
-      }
+      if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
     }
-
     const dirEl = document.getElementById('detail_directions');
     dirEl.innerHTML = steps.length
       ? steps.map(s => `<p>${scaleLineHtml(s, isFromStock)}</p>`).join('')
@@ -869,25 +1127,15 @@
   function escapeHtml(s) {
     return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
-
+  function escapeAttr(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
   function normalizeRatingValue(raw) {
     const s = String(raw || '').trim();
     if (!s) return '';
     const matches = s.match(/[♥♡❤]/g);
     if (!matches || matches.length === 0) return s;
-    const count = Math.min(5, Math.max(1, matches.length));
-    return Array(count).fill('❤︎').join(' ');
+    return Array(Math.min(5, Math.max(1, matches.length))).fill('❤︎').join(' ');
   }
-
-  function formatHearts(raw) {
-    const s = String(raw || '').trim();
-    if (!s) return '';
-    const matches = s.match(/[♥♡❤]/g);
-    if (!matches || matches.length === 0) return s;
-    const count = Math.min(5, Math.max(1, matches.length));
-    return Array(count).fill('❤︎').join(' ');
-  }
-
+  function formatHearts(raw) { return normalizeRatingValue(raw); }
   function syncRatingSelect(val) {
     const sel = document.getElementById('rating_select');
     if (!sel) return;
@@ -901,51 +1149,28 @@
     const sel = document.getElementById('rating_select');
     const btn = document.getElementById('btn_save_rating');
     const msgEl = document.getElementById('rating_save_msg');
-    const ratingVal = sel ? sel.value : '';
-    const normRating = normalizeRatingValue(ratingVal);
-
+    const normRating = normalizeRatingValue(sel ? sel.value : '');
     btn.disabled = true;
     msgEl.innerText = 'Mengirim ke I6...';
     try {
       let iframe = document.getElementById('rating_post_iframe');
       if (!iframe) {
         iframe = document.createElement('iframe');
-        iframe.id = 'rating_post_iframe';
-        iframe.name = 'rating_post_iframe';
-        iframe.style.display = 'none';
+        iframe.id = 'rating_post_iframe'; iframe.name = 'rating_post_iframe'; iframe.style.display = 'none';
         document.body.appendChild(iframe);
       }
-
       const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = SHEET_API_URL;
-      form.target = 'rating_post_iframe';
-      form.style.display = 'none';
-
+      form.method = 'POST'; form.action = SHEET_API_URL; form.target = 'rating_post_iframe'; form.style.display = 'none';
       const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = 'payload';
-      input.value = JSON.stringify({
-        action: 'updateRating',
-        name: activeRecipe.name,
-        cell: 'I6',
-        rating: normRating
-      });
-
-      form.appendChild(input);
-      document.body.appendChild(form);
-      form.submit();
-      form.remove();
+      input.type = 'hidden'; input.name = 'payload';
+      input.value = JSON.stringify({ action: 'updateRating', name: activeRecipe.name, cell: 'I6', rating: normRating });
+      form.appendChild(input); document.body.appendChild(form); form.submit(); form.remove();
 
       activeRecipe.rating = normRating;
       safeSet(CACHE_KEY, JSON.stringify({ recipes: allRecipes, updatedAt: new Date().toISOString() }));
       renderList();
-
       msgEl.innerText = 'Terkirim ke Sheet (I6), menyinkronkan...';
-      setTimeout(() => {
-        loadRecipes();
-        msgEl.innerText = 'Tersimpan ke Sheet (I6) ✓';
-      }, 1800);
+      setTimeout(() => { loadRecipes(); msgEl.innerText = 'Tersimpan ke Sheet (I6) ✓'; }, 1800);
     } catch (e) {
       msgEl.innerText = 'Gagal simpan: ' + e.message;
     } finally {
@@ -954,8 +1179,12 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    renderBoard('sauce');
+    renderBoard('coffee');
     loadCache();
     loadRecipes();
+    loadBoardFromSheet('sauce', '1');
+    loadBoardFromSheet('coffee', '2');
   });
 </script>
 </body>
